@@ -1,0 +1,81 @@
+name: Build Windows
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  # Semanal: pega o yt-dlp mais novo (o YouTube muda com frequencia).
+  schedule:
+    - cron: '0 9 * * 1'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-windows
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: true
+
+      - name: Atualizar apps para o ultimo commit da main
+        run: |
+          git submodule update --remote
+          git submodule status
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Definir versao
+        id: version
+        run: |
+          $d = (Get-Date).ToUniversalTime()
+          "version=$($d.Year).$($d.Month).$($d.Day).$env:GITHUB_RUN_NUMBER" >> $env:GITHUB_OUTPUT
+
+      - name: Montar pacote
+        run: ./packaging/build.ps1 -Version ${{ steps.version.outputs.version }} -Python python
+
+      - name: Testar pacote
+        run: ./packaging/smoke-test.ps1
+
+      - name: Gerar instalador
+        run: |
+          $iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          & $iscc /Qp "/DAppVersion=${{ steps.version.outputs.version }}" packaging\installer.iss
+          if ($LASTEXITCODE -ne 0) { throw 'ISCC falhou' }
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: toolbox-windows-${{ steps.version.outputs.version }}
+          path: |
+            dist/*.exe
+            dist/*.zip
+
+      - name: Publicar release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          $apps = git submodule foreach --quiet 'echo "- $name: $(git log -1 --format="%h %s")"'
+          $notes = @"
+          Instalador e versao portatil para Windows (x64).
+
+          - **toolbox-windows-setup-$env:VERSION.exe**: instalador (nao pede administrador).
+          - **toolbox-windows-portable-$env:VERSION.zip**: extraia e rode ``Iniciar.bat``.
+
+          PDF Compressor: http://127.0.0.1:8000 - YT Downloader: http://127.0.0.1:8001
+
+          Versoes dos apps:
+          $($apps -join "`n")
+          "@
+          gh release create "v$env:VERSION" `
+            "dist/toolbox-windows-setup-$env:VERSION.exe" `
+            "dist/toolbox-windows-portable-$env:VERSION.zip" `
+            --title "Toolbox $env:VERSION" --notes $notes --latest

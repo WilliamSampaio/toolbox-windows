@@ -1,0 +1,8 @@
+[submodule "apps/pdf-compressor-web"]
+	path = apps/pdf-compressor-web
+	url = https://github.com/WilliamSampaio/pdf-compressor-web.git
+	branch = main
+[submodule "apps/yt-downloader"]
+	path = apps/yt-downloader
+	url = https://github.com/WilliamSampaio/yt-downloader.git
+	branch = main

@@ -1,0 +1,31 @@
+Toolbox (PDF + YT) para Windows
+===============================
+
+PDF Compressor + YT Downloader. Nao precisa instalar Python, WSL nem Docker.
+
+Versao portatil (.zip):
+1. Extraia o .zip inteiro para uma pasta (ex.: C:\Apps). Nao rode de dentro do .zip.
+2. De dois cliques em Iniciar.bat.
+
+Versao instalador (setup .exe): use o atalho "Toolbox (PDF + YT)" do menu Iniciar.
+
+Se o Windows mostrar "O Windows protegeu o computador", clique em
+"Mais informacoes" > "Executar assim mesmo".
+
+O navegador abre sozinho:
+  PDF Compressor:  http://127.0.0.1:8000/
+  YT Downloader:   http://127.0.0.1:8001/
+Para encerrar, feche a janela preta.
+
+Portas diferentes (crie um .bat ao lado do Iniciar.bat):
+    set PDF_PORT=9000
+    set YT_PORT=9001
+    call Iniciar.bat
+
+Acesso por outros computadores da rede: antes de chamar o Iniciar.bat,
+    set APPS_HOST=0.0.0.0
+(o Firewall do Windows vai pedir permissao para o python.exe).
+
+Conteudo: Python 3.12 embutido (python.org), Ghostscript (AGPL, artifex.com),
+ffmpeg (via imageio-ffmpeg), yt-dlp, FastAPI.
+Codigo: https://github.com/WilliamSampaio/toolbox-windows
