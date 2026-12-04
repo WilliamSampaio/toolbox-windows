@@ -51,7 +51,7 @@ jobs:
           & $iscc /Qp "/DAppVersion=${{ steps.version.outputs.version }}" packaging\installer.iss
           if ($LASTEXITCODE -ne 0) { throw 'ISCC falhou' }
 
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         with:
           name: toolbox-windows-${{ steps.version.outputs.version }}
           path: |

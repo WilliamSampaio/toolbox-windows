@@ -47,8 +47,11 @@ cd toolbox-windows
 & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" packaging\installer.iss
 ```
 
-## Licenças de terceiros
+## Licença
 
-O pacote inclui Python (PSF), Ghostscript (AGPL-3.0, Artifex), ffmpeg (via imageio-ffmpeg),
+Os scripts de empacotamento deste repositório são distribuídos sob a licença MIT.
+Veja o arquivo [LICENSE](LICENSE).
+
+O pacote gerado inclui Python (PSF), Ghostscript (AGPL-3.0, Artifex), ffmpeg (via imageio-ffmpeg),
 yt-dlp (Unlicense) e as bibliotecas listadas em
 `apps/yt-downloader/backend/requirements.txt`.
