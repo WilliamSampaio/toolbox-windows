@@ -98,7 +98,7 @@ Get-ChildItem (Join-Path $Out 'apps') -Recurse -Directory -Filter '__pycache__' 
 
 # 5. Lancador
 Copy-Item (Join-Path $PSScriptRoot 'launcher.py'), (Join-Path $PSScriptRoot 'Iniciar.bat'),
-    (Join-Path $PSScriptRoot 'LEIA-ME.txt') $Out
+    (Join-Path $PSScriptRoot 'LEIA-ME.txt'), (Join-Path $PSScriptRoot 'toolbox.ico') $Out
 Set-Content (Join-Path $Out 'VERSION.txt') $Version -Encoding ascii
 
 # 6. Zip portatil

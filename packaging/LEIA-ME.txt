@@ -15,6 +15,8 @@ Se o Windows mostrar "O Windows protegeu o computador", clique em
 O navegador abre sozinho:
   PDF Compressor:  http://127.0.0.1:8000/
   YT Downloader:   http://127.0.0.1:8001/
+Se uma dessas portas estiver ocupada, o app usa a proxima livre; o endereco
+certo aparece na janela preta.
 Para encerrar, feche a janela preta.
 
 Portas diferentes (crie um .bat ao lado do Iniciar.bat):
